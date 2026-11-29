@@ -1,0 +1,10 @@
+RewriteEngine On
+
+RewriteBase /Sesi11/Lab9Web/struktur-project/
+
+# Jika file atau folder benar-benar ada, jangan lakukan rewrite
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Mengarahkan URL ke index.php
+RewriteRule ^(.+)$ index.php?page=$1 [QSA,L]
